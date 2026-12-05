@@ -89,14 +89,14 @@ The avatar and glasses are **independent assets**. Glasses are added after head 
 
 The optical and GS workstreams run **in parallel**. A provisional glasses mesh can be used for early integration while the final optical housing is being designed.
 
-### Phase 1 — Human-Head Dataset Selection and GaussianAvatars Reproduction (GS)
+### Phase 1 — Synthetic Head Dataset Creation and GaussianAvatars Reproduction (GS)
 
-1. Find and select a suitable human-head dataset as input data, checking head-motion coverage, camera information, and FLAME compatibility.
-2. Download and prepare the selected dataset (using preprocessed NeRSemble as the baseline).
-3. Set up GaussianAvatars on the school SLURM cluster, run the pretrained example, and reproduce a head sequence using allocated GPU jobs.
-4. Export head-motion data, sample renders, and a short animation.
+1. Prepare one neutral virtual human from **C3I-SynFace** in Blender and capture a short multiview head-motion dataset ([capture guide](docs/C3I_CAPTURE.md)).
+2. Export RGB images, camera parameters, and head-motion metadata; fit FLAME parameters using VHAP and validate the dynamic dataset format.
+3. Set up the original GaussianAvatars on the school SLURM cluster, verify it with the official pretrained example / NeRSemble baseline, and train on the prepared synthetic head data.
+4. Export head-motion results, reconstructed views, and a short demonstration animation.
 
-**Result:** A documented input dataset, a reconstructed dynamic Gaussian head, and a working rendering pipeline.
+**Result:** A self-generated synthetic head dataset and a working GaussianAvatars reconstruction pipeline.
 
 ### Phase 2 — Optical Architecture and Layout (Optics)
 
