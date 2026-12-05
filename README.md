@@ -48,9 +48,11 @@ The viewer will concentrate on **head motion and eyewear fitting**, rather than 
 | Glasses frame and housing | Blender | Frame, bridge, temples, optical-module enclosure, and mesh export |
 | Optical system | Zemax OpticStudio | Optical layout, ray tracing, performance analysis, and parameter export |
 | Application | Python + GaussianAvatars Viewer | Interactive controls and combined rendering |
-| Training / rendering GPU | AutoDL | Reproduction, testing, and offline rendering |
+| Training / rendering GPU | School SLURM GPU cluster | Approved coursework training, evaluation, and offline rendering |
 
 Unity is not required for the main demonstration. The initial application will build on the existing Python viewer.
+
+GPU training and rendering will use the school's **SLURM-managed cluster** under its approved teaching-use rules. Long or preemptible runs will save checkpoints. Blender dataset preparation can be performed locally.
 
 ## System Workflow
 
@@ -91,7 +93,7 @@ The optical and GS workstreams run **in parallel**. A provisional glasses mesh c
 
 1. Find and select a suitable human-head dataset as input data, checking head-motion coverage, camera information, and FLAME compatibility.
 2. Download and prepare the selected dataset (using preprocessed NeRSemble as the baseline).
-3. Set up GaussianAvatars on AutoDL, run the pretrained example, and reproduce a head sequence with the selected data.
+3. Set up GaussianAvatars on the school SLURM cluster, run the pretrained example, and reproduce a head sequence using allocated GPU jobs.
 4. Export head-motion data, sample renders, and a short animation.
 
 **Result:** A documented input dataset, a reconstructed dynamic Gaussian head, and a working rendering pipeline.
